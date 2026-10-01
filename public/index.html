@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harish — Data & Business Analytics</title>
+<meta name="description" content="Portfolio of Harish, final-year BCA (Data Science) student building data pipelines, ML systems and analytics.">
+<meta property="og:title" content="Harish — Data & Business Analytics">
+<meta property="og:description" content="Data pipelines, ML systems and analytics, built end to end.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#04060b;--fg:#f2f4f8;--mute:#8b93a7;--blue:#2f6bff;--line:rgba(120,150,255,.16);--f:'Space Grotesk',Inter,system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f);line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+main,header,footer{position:relative;z-index:1}
+section{min-height:100vh;padding:14vh 6vw;position:relative}
+.eyebrow{font-size:.75rem;letter-spacing:.3em;color:var(--blue);text-transform:uppercase}
+h1,h2{margin:0;font-weight:700;letter-spacing:-.04em;line-height:.92}
+.big{font-size:clamp(3rem,13vw,13rem)}
+h2{font-size:clamp(2.2rem,7vw,6rem)}
+p{color:var(--mute);max-width:56ch;font-size:1.05rem}
+/* loader */
+#load{position:fixed;inset:0;background:var(--bg);z-index:100;display:flex;flex-direction:column;justify-content:center;padding:6vw;font-size:.8rem;letter-spacing:.25em;color:var(--mute);transition:opacity .6s,visibility .6s}
+#load b{color:var(--fg);font-size:clamp(3rem,10vw,8rem);letter-spacing:-.04em;font-weight:700}
+#load.done{opacity:0;visibility:hidden}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 20px) 6vw 20px;transition:transform .4s,background .4s}
+nav.hide{transform:translateY(-110%)}
+nav.solid{background:rgba(4,6,11,.8)}
+nav .links{display:flex;gap:2rem;font-size:.85rem}
+nav .links a{position:relative;padding:4px 0}
+nav .links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+nav .links a:hover::after,nav .links a.on::after{transform:scaleX(1)}
+.logo{font-weight:700;letter-spacing:.1em}
+#burger{display:none;background:none;border:1px solid var(--line);color:var(--fg);padding:8px 14px;font:inherit;font-size:.8rem;cursor:pointer;border-radius:99px}
+/* progress */
+#prog{position:fixed;right:2vw;top:50%;transform:translateY(-50%);z-index:50;font-size:.75rem;color:var(--mute);text-align:center;letter-spacing:.15em}
+#prog i{display:block;width:1px;height:90px;background:var(--line);margin:10px auto;position:relative}
+#prog i span{position:absolute;left:0;top:0;width:1px;background:var(--blue);height:0}
+#prog em{font-style:normal;color:var(--fg)}
+/* hero */
+#hero{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12vh}
+.line{overflow:hidden;display:block}
+.line span{display:inline-block;transform:translateY(110%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.go .line span{transform:none}
+.line:nth-child(2) span{transition-delay:.15s}
+.line:nth-child(3) span{transition-delay:.3s}
+.sub{margin-top:2rem;opacity:0;transition:opacity 1s 1s}
+.go .sub{opacity:1}
+.ghost{position:absolute;right:-2vw;top:18vh;font-size:clamp(6rem,24vw,24rem);font-weight:700;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px var(--line);pointer-events:none;will-change:transform;user-select:none}
+/* about */
+.words{display:flex;flex-direction:column;margin:2rem 0}
+.words span{font-size:clamp(2.5rem,10vw,9rem);font-weight:700;letter-spacing:-.05em;line-height:.95;color:#1a2133;transition:color .5s}
+.words span.lit{color:var(--fg)}
+.words span.lit:nth-child(odd){color:var(--blue)}
+/* work */
+.proj{display:grid;grid-template-columns:4rem 1fr auto;gap:1rem;align-items:baseline;padding:1.6rem 0;border-top:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;color:inherit;font:inherit;text-align:left;width:100%;transition:padding .5s cubic-bezier(.2,.8,.2,1),color .3s}
+.proj:last-child{border-bottom:1px solid var(--line)}
+.proj .n{color:var(--blue);font-size:.8rem}
+.proj .t{font-size:clamp(1.4rem,4vw,3.4rem);font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.proj .tag{color:var(--mute);font-size:.8rem;text-align:right}
+.proj .more{grid-column:2/4;max-height:0;overflow:hidden;opacity:0;color:var(--mute);transition:max-height .5s,opacity .5s;max-width:60ch}
+.proj:hover,.proj:focus-visible{padding:2.4rem 0 2.4rem 1.2rem}
+.proj:hover .more,.proj:focus-visible .more{max-height:8rem;opacity:1}
+.proj:hover .t{color:var(--blue)}
+/* case overlay */
+#case{position:fixed;inset:0;z-index:80;background:var(--bg);overflow:auto;padding:12vh 6vw;clip-path:circle(0 at var(--x,50%) var(--y,50%));visibility:hidden;transition:clip-path .8s cubic-bezier(.7,0,.2,1),visibility .8s}
+#case.open{clip-path:circle(150% at var(--x,50%) var(--y,50%));visibility:visible}
+#case h2{margin:1rem 0 3rem}
+.step{display:grid;grid-template-columns:5rem 1fr;gap:1rem;padding:1.4rem 0;border-top:1px solid var(--line)}
+.step b{color:var(--blue);font-weight:500}
+.step h3{margin:0 0 .3rem;font-size:1.1rem}
+.step p{margin:0}
+.ph{color:#c9a24a}
+.btn{display:inline-block;margin:.5rem .8rem .5rem 0;padding:.9rem 1.6rem;border:1px solid var(--line);border-radius:99px;font-size:.9rem;background:none;color:var(--fg);font-family:var(--f);cursor:pointer;transition:background .3s,border-color .3s}
+.btn:hover{background:var(--blue);border-color:var(--blue)}
+/* pipeline */
+#flow{display:flex;gap:0;margin:3rem 0 1.5rem;flex-wrap:wrap}
+.st{flex:1 1 150px;min-width:140px;background:none;border:0;border-top:2px solid var(--line);color:var(--mute);font:inherit;text-align:left;padding:1rem 1rem 1rem 0;transition:color .5s,border-color .5s}
+.st small{display:block;color:var(--blue);font-size:.75rem;letter-spacing:.2em}
+.st b{font-size:1.4rem;letter-spacing:-.02em}
+.st.on{color:var(--fg);border-color:var(--blue)}
+#flowd{min-height:5rem;max-width:60ch;color:var(--mute)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;margin-top:4rem;background:var(--line);border:1px solid var(--line)}
+.facts div{background:var(--bg);padding:1.4rem}
+.facts b{display:block;font-size:2rem;letter-spacing:-.03em}
+.facts span{color:var(--mute);font-size:.8rem}
+/* skills */
+#eco{width:100%;max-height:70vh}
+#eco text{fill:var(--fg);font-family:var(--f);font-size:13px;text-anchor:middle;pointer-events:none}
+#eco .hub text{font-size:15px;font-weight:700;letter-spacing:.15em}
+#eco line{stroke:var(--line);stroke-width:1;transition:stroke .3s}
+#eco .node circle{fill:var(--bg);stroke:var(--line);stroke-width:1;transition:stroke .3s,r .3s}
+#eco .node:hover circle,#eco .node:focus circle{stroke:var(--blue);r:36}
+#eco .hub circle{fill:var(--blue)}
+/* contact */
+#contact{display:flex;flex-direction:column;justify-content:center}
+.mail{display:inline-block;margin-top:2rem;font-size:clamp(1.2rem,3vw,2rem);border-bottom:1px solid var(--blue)}
+/* cursor */
+#cur{position:fixed;left:0;top:0;z-index:200;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--blue);box-shadow:0 0 14px var(--blue);pointer-events:none;display:flex;align-items:center;justify-content:center;font-size:.6rem;letter-spacing:.1em;color:#fff;white-space:nowrap;transition:width .25s,height .25s,margin .25s,background .25s}
+#cur.big2{width:92px;height:92px;margin:-46px 0 0 -46px;background:var(--blue);box-shadow:none}
+#cur.link{width:44px;height:44px;margin:-22px 0 0 -22px;background:rgba(47,107,255,.25)}
+@media (hover:none),(pointer:coarse){#cur{display:none}}
+@media (hover:hover) and (pointer:fine){body,a,button{cursor:none}}
+@media (max-width:760px){nav .links{display:none;position:fixed;inset:0;background:var(--bg);flex-direction:column;justify-content:center;align-items:flex-start;padding:0 8vw;gap:1.2rem;font-size:2.6rem;font-weight:700}nav .links.open{display:flex}#burger{display:block;position:relative;z-index:2}#prog{display:none}.proj{grid-template-columns:2.5rem 1fr}.proj .tag{display:none}.proj .more{grid-column:2}.step{grid-template-columns:3rem 1fr}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important;scroll-behavior:auto!important}.line span{transform:none}.sub{opacity:1}}
+noscript{display:block;padding:20vh 6vw}
+</style>
+</head>
+<body>
+<div id="load" role="status"><span id="ln">SYSTEM INITIALIZING...</span><b id="lc">01</b></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div id="cur" aria-hidden="true"></div>
+
+<nav id="nav" aria-label="Primary">
+  <a class="logo" href="#hero">HARISH</a>
+  <button id="burger" aria-expanded="false" aria-controls="links">MENU</button>
+  <div class="links" id="links"><a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+</nav>
+<div id="prog" aria-hidden="true"><em id="pn">01</em> / 06<i><span id="pb"></span></i><span id="pl">INTRO</span></div>
+
+<main>
+<section id="hero" data-ch="INTRO">
+  <div class="ghost" id="ghost" aria-hidden="true">DATA</div>
+  <p class="eyebrow">Final-year BCA · Data Science · Bangalore</p>
+  <h1 class="big" id="h1"><span class="line"><span>BUILD</span></span><span class="line"><span>DIFFERENT.</span></span></h1>
+  <p class="sub">Harish — data analytics &amp; business analytics. I turn raw, messy data into pipelines, models and dashboards that explain themselves.</p>
+</section>
+
+<section id="work" data-ch="WORK">
+  <p class="eyebrow">01 — Selected work</p>
+  <h2>PROJECTS</h2>
+  <div id="list" style="margin-top:4rem"></div>
+</section>
+
+<section id="pipeline" data-ch="PIPELINE">
+  <p class="eyebrow">02 — Inside the Smart Agriculture platform</p>
+  <h2>THE PIPELINE</h2>
+  <p style="margin-top:1.5rem">Scroll to run it, or hover a stage to see what happens there.</p>
+  <div id="flow" role="list"></div>
+  <div id="flowd" aria-live="polite"></div>
+</section>
+
+<section id="about" data-ch="ABOUT">
+  <p class="eyebrow">03 — The person behind it</p>
+  <div class="words" id="words" aria-label="Curious. Building. Learning. Breaking. Rebuilding."><span>CURIOUS.</span><span>BUILDING.</span><span>LEARNING.</span><span>BREAKING.</span><span>REBUILDING.</span></div>
+  <p>I'm a final-year BCA (Data Science) student at Sapthagiri NPS University, graduating in 2027. I'm aiming for data and business analytics roles, and I like work where the data is real, the pipeline is reproducible, and the answer can be explained to someone who didn't build it.</p>
+<div class="facts" id="facts"></div>
+</section>
+
+<section id="skills" data-ch="SKILLS">
+  <p class="eyebrow">04 — Ecosystem</p>
+  <h2>STACK</h2>
+  <svg id="eco" viewBox="0 0 900 480" role="img" aria-label="Skill map: Data hub connected to Python, SQL, PySpark, Hive, MongoDB, Power BI, Tableau; Build hub connected to Docker, Scikit-learn, Streamlit"></svg>
+</section>
+
+<section id="contact" data-ch="CONTACT">
+  <p class="eyebrow">05 — Contact</p>
+  <h2 class="big" style="font-size:clamp(2.4rem,9vw,9rem)">LET'S BUILD<br>SOMETHING<br>WORTH REMEMBERING.</h2>
+  <div style="margin-top:3rem">
+    <a class="btn" href="https://github.com/harish-2006-ux" target="_blank" rel="noopener">GitHub →</a>
+    <a class="btn" href="https://linkedin.com/in/harish-v-m-b73309343" target="_blank" rel="noopener">LinkedIn →</a>
+    <a class="btn" href="mailto:YOUR_EMAIL@example.com" id="mail">Email →</a>
+  </div>
+  <p class="ph" style="margin-top:1rem;font-size:.8rem">[PLACEHOLDER] Replace YOUR_EMAIL@example.com with your real email.</p>
+</section>
+</main>
+
+<div id="case" role="dialog" aria-modal="true" aria-label="Case study"></div>
+<noscript>This site needs JavaScript. GitHub: github.com/harish-2006-ux</noscript>
+
+<script>
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches, TOUCH=matchMedia('(pointer:coarse)').matches;
+const $=s=>document.querySelector(s);
+/* ---------- data ---------- */
+const PROJECTS=[
+{t:'Smart Agriculture Big Data Platform',tag:'Pipeline · PySpark · Docker',d:'End-to-end pipeline: weather, crop, soil and market data ingested through MongoDB and HDFS, cleaned with PySpark, queried via Hive, modelled with four scikit-learn models (yield, disease, irrigation, price), visualised in Tableau, containerised with Docker Compose.',stack:'MongoDB · HDFS · PySpark · Hive · scikit-learn · Tableau · Docker Compose'},
+{t:'EdgeAgri-Net',tag:'Deep learning · Streamlit',d:'Precision-agriculture research platform combining MobileNetV3, a TCN and cross-attention fusion for multi-task crop disease, yield and resource prediction.',stack:'MobileNetV3 · TCN · Cross-attention · Streamlit'},
+{t:'Smart Crop Advisory System',tag:'ML · Explainable AI',d:'Three-task ML framework with an explainability layer and a Streamlit dashboard. Final-year project submission.',stack:'scikit-learn · SHAP · LIME · DiCE-ml · Streamlit'},
+{t:'XAI & Fairness in Healthcare',tag:'Research · PyTorch',d:'Research on explanation fairness versus outcome fairness across demographic subgroups.',stack:'PyTorch · Captum · Fairlearn · AIF360 · MIMIC-IV'},
+{t:'InterviewLens',tag:'Hackathon · Gemini',d:'AI mock-interview practice app: dual-axis scoring (LLM rubric plus deterministic communication scoring), adaptive follow-ups, confidence heatmap and multi-session progress tracking.',stack:'Gemini LLM'},
+{t:'Churn Prediction Pipeline',tag:'R · targets · Reproducible',d:'Reproducible sales and customer churn prediction pipeline in R using the targets package.',stack:'R · targets'},
+{t:'Data Analytics Master Handbook',tag:'Writing · Python',d:'A handbook (PDF) covering Python Modules 1–10, with Module 11 onward in progress.',stack:'Python'},
+{t:'GlobalJobMatch AI',tag:'Hackathon · Full-stack',d:'Job-matching app built for the Sapthagiri × IIMSTC × Callus hackathon.',stack:'React 19 · TypeScript · Tailwind · Express · Gemini'}
+];
+const STEPS=['Problem','Research','Concept','Architecture','Development','Interface','Result','Lessons'];
+const HUBS=[{n:'DATA',x:250,y:240,k:['Python','SQL','PySpark','Hive','MongoDB','Power BI','Tableau']},{n:'BUILD',x:660,y:240,k:['Docker','Scikit-learn','Streamlit']}];
+
+/* ---------- list + case study ---------- */
+const list=$('#list'), cs=$('#case');
+PROJECTS.forEach((p,i)=>{
+  const b=document.createElement('button');b.className='proj';b.dataset.cur='VIEW →';
+  b.innerHTML=`<span class="n">0${i+1}</span><span class="t">${p.t}</span><span class="tag">${p.tag}</span><span class="more">${p.d}</span>`;
+  b.onclick=e=>openCase(i,e);list.appendChild(b);
+});
+let lastFocus;
+function openCase(i,e){
+  const p=PROJECTS[i];lastFocus=document.activeElement;
+  const r=e.currentTarget.getBoundingClientRect();
+  cs.style.setProperty('--x',(e.clientX||r.left+r.width/2)+'px');cs.style.setProperty('--y',(e.clientY||r.top)+'px');
+  const real={0:p.d,1:p.d};
+  cs.innerHTML=`<button class="btn" id="x">← Back</button><p class="eyebrow" style="margin-top:2rem">Case study 0${i+1}</p><h2>${p.t}</h2><p>${p.d}</p><p><b style="color:var(--fg)">Stack:</b> ${p.stack}</p>`+
+  STEPS.map((s,j)=>`<div class="step"><b>0${j+1}</b><div><h3>${s}</h3><p class="ph">[PLACEHOLDER] Add your ${s.toLowerCase()} notes, diagram or screenshot.</p></div></div>`).join('')+
+  `<a class="btn" href="https://github.com/harish-2006-ux" target="_blank" rel="noopener">GitHub profile →</a><span class="ph" style="font-size:.8rem">[PLACEHOLDER] Link the project repo and live demo.</span>`;
+  cs.classList.add('open');document.body.style.overflow='hidden';
+  const x=$('#x');x.focus();x.onclick=closeCase;
+}
+function closeCase(){cs.classList.remove('open');document.body.style.overflow='';lastFocus&&lastFocus.focus()}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cs.classList.contains('open'))closeCase()});
+
+/* ---------- pipeline ---------- */
+(function(){
+  const S=[['Ingest','Weather, crop, soil and market data is ingested into MongoDB and HDFS.'],['Clean','PySpark handles cleaning and feature engineering.'],['Query','Hive external tables sit on top of the processed data.'],['Model','Four scikit-learn models: yield, disease, irrigation and price.'],['Visualise','Tableau dashboards present the results.'],['Ship','The whole stack is containerised with Docker Compose.']];
+  const f=$('#flow'),d=$('#flowd');
+  S.forEach((x,i)=>{const b=document.createElement('button');b.className='st';b.setAttribute('role','listitem');b.innerHTML=`<small>0${i+1}</small><b>${x[0]}</b>`;
+    const show=()=>{d.textContent=x[1]};b.onmouseenter=show;b.onfocus=show;b.onclick=show;f.appendChild(b)});
+  d.textContent=S[0][1];
+  const bs=[...f.children];let ran=false;
+  new IntersectionObserver(([e])=>{if(e.isIntersecting&&!ran){ran=true;bs.forEach((b,i)=>setTimeout(()=>b.classList.add('on'),RM?0:i*350))}},{threshold:.4}).observe(f);
+})();
+/* ---------- facts ---------- */
+$('#facts').innerHTML=[['8.31','CGPA'],['2027','Expected graduation'],[PROJECTS.length,'Projects listed'],['Data & BA','Target roles']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+/* ---------- magnetic buttons ---------- */
+if(!TOUCH&&!RM)document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')});
+/* ---------- skills ecosystem ---------- */
+(function(){
+  const s=$('#eco'),N='http://www.w3.org/2000/svg';let h='';
+  HUBS.forEach(H=>{
+    H.k.forEach((k,i)=>{const a=(i/H.k.length)*Math.PI*2-Math.PI/2,x=H.x+Math.cos(a)*(H.k.length>4?180:150),y=H.y+Math.sin(a)*(H.k.length>4?170:150);
+      h+=`<line x1="${H.x}" y1="${H.y}" x2="${x}" y2="${y}"/><g class="node" tabindex="0" transform="translate(${x},${y})"><circle r="30"/><text y="4">${k}</text></g>`});
+    h+=`<g class="hub" transform="translate(${H.x},${H.y})"><circle r="40"/><text y="5">${H.n}</text></g>`;
+  });
+  s.innerHTML=h;
+})();
+
+/* ---------- loader ---------- */
+(function(){
+  const lc=$('#lc'),ld=$('#load');let n=1;
+  const done=()=>{lc.textContent='READY.';setTimeout(()=>{ld.classList.add('done');document.body.classList.add('go')},350)};
+  if(RM)return done();
+  const t=setInterval(()=>{n++;if(n>4){clearInterval(t);done()}else lc.textContent='0'+n},260);
+})();
+
+/* ---------- nav, progress, scroll FX ---------- */
+const nav=$('#nav'),secs=[...document.querySelectorAll('main section')],ghost=$('#ghost'),words=[...document.querySelectorAll('#words span')];
+let lastY=0;
+function onScroll(){
+  const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
+  nav.classList.toggle('hide',y>lastY&&y>200&&!$('#links').classList.contains('open'));nav.classList.toggle('solid',y>60);lastY=y;
+  let idx=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.5)idx=i});
+  $('#pn').textContent='0'+(idx+1);$('#pl').textContent=secs[idx].dataset.ch;$('#pb').style.height=(y/max*100)+'%';
+  document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+secs[idx].id));
+  if(!RM)ghost.style.transform=`translate3d(${-y*.25}px,${y*.15}px,0)`;
+  const ab=$('#about').getBoundingClientRect();words.forEach((w,i)=>w.classList.toggle('lit',ab.top<innerHeight*(.55-i*.12)));
+  endGlow=Math.max(0,(y/max-.8)*5);
+}
+let endGlow=0;addEventListener('scroll',onScroll,{passive:true});onScroll();
+$('#burger').onclick=e=>{const l=$('#links'),o=l.classList.toggle('open');e.target.setAttribute('aria-expanded',o);e.target.textContent=o?'CLOSE':'MENU'};
+document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>{$('#links').classList.remove('open');$('#burger').textContent='MENU'}));
+
+/* ---------- cursor ---------- */
+const mouse={x:innerWidth/2,y:innerHeight/2,px:0,py:0};
+if(!TOUCH){
+  const c=$('#cur');let cx=mouse.x,cy=mouse.y;
+  addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
+  document.addEventListener('mouseover',e=>{const t=e.target.closest('a,button,.node');
+    c.className=t?(t.dataset&&t.dataset.cur?'big2':'link'):'';c.textContent=t&&t.dataset&&t.dataset.cur?t.dataset.cur:''});
+  (function loop(){cx+=(mouse.x-cx)*.18;cy+=(mouse.y-cy)*.18;c.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)})();
+}
+
+/* ---------- particle field (canvas 2D, paused off-screen/hidden) ---------- */
+(function(){
+  const cv=$('#bg'),g=cv.getContext('2d');let W,H,P=[],run=true;
+  const dpr=Math.min(devicePixelRatio||1,2);
+  function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);
+    const n=RM?0:Math.round(Math.min(110,W*H/(TOUCH?20000:12000)));P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,z:Math.random()*.8+.2}))}
+  size();addEventListener('resize',size);
+  document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)frame()});
+  function frame(){
+    if(!run)return;g.clearRect(0,0,W,H);
+    const grad=g.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,W*.4);
+    grad.addColorStop(0,`rgba(47,107,255,${.14+endGlow*.12})`);grad.addColorStop(1,'rgba(47,107,255,0)');g.fillStyle=grad;g.fillRect(0,0,W,H);
+    const sy=scrollY*.0003;
+    for(const p of P){
+      p.x+=p.vx*p.z;p.y+=p.vy*p.z-sy*p.z*8;
+      const dx=mouse.x-p.x,dy=mouse.y-p.y,d=Math.hypot(dx,dy);
+      if(d<160&&!TOUCH){p.x-=dx/d*.6*p.z;p.y-=dy/d*.6*p.z}
+      if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+    }
+    g.lineWidth=1;
+    for(let i=0;i<P.length;i++){const a=P[i];
+      g.fillStyle='rgba(180,200,255,'+(.35*a.z)+')';g.fillRect(a.x,a.y,1.6*a.z+.4,1.6*a.z+.4);
+      for(let j=i+1;j<P.length;j++){const b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+        if(d<110){g.strokeStyle=`rgba(70,120,255,${(1-d/110)*.22})`;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}}}
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>
